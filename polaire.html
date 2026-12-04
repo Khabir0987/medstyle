@@ -675,74 +675,6 @@ select{font-family:inherit}
         }
 
         /* ══ SIZE GUIDE MODAL ══ */
-        .size-modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.55);
-            z-index: 9999;
-            align-items: flex-end;
-            justify-content: center;
-        }
-        .size-modal-overlay.open { display: flex; }
-        .size-modal-box {
-            background: #fff;
-            border-radius: 24px 24px 0 0;
-            width: 100%;
-            max-width: 480px;
-            padding: 20px 16px 32px;
-            max-height: 85vh;
-            overflow-y: auto;
-        }
-        .size-modal-handle {
-            width: 40px; height: 4px;
-            background: #e5e7eb;
-            border-radius: 99px;
-            margin: 0 auto 16px;
-        }
-        .size-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-        }
-        .size-table th {
-            background: #0d9488;
-            color: #fff;
-            padding: 8px 6px;
-            text-align: center;
-            font-weight: 800;
-        }
-        .size-table td {
-            padding: 7px 6px;
-            text-align: center;
-            border-bottom: 1px solid #f3f4f6;
-            font-weight: 600;
-            color: #374151;
-        }
-        .size-table tr:nth-child(even) td { background: #f9fafb; }
-        .size-guide-tip {
-            background: #f0fdf4;
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-top: 12px;
-            font-size: 11px;
-            color: #166534;
-            font-weight: 700;
-        }
-        .size-guide-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: none;
-            border: 1.5px solid #0d9488;
-            color: #0d9488;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 5px 12px;
-            border-radius: 20px;
-            cursor: pointer;
-            margin-top: 6px;
-        }
 
     </style>
   <!-- TikTok Pixel Code Start -->
@@ -875,7 +807,6 @@ select{font-family:inherit}
     <div>
         <div class="flex justify-between items-center mb-2">
             <p class="text-sm font-bold text-gray-700">Taille : <span class="text-teal-700 font-extrabold" id="hero-size-name">M</span></p>
-            <button onclick="toggleSizeGuide()" class="text-xs text-teal-600 underline font-semibold">Guide des tailles ▾</button>
         </div>
         <div class="flex flex-wrap gap-2" id="hero-sizes">
             <button onclick="pickSize('S',this)"  class="size-btn" style="min-width:44px;padding:6px 10px;border:2px solid #e5e7eb;border-radius:8px;background:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;">S</button>
@@ -883,20 +814,6 @@ select{font-family:inherit}
             <button onclick="pickSize('L',this)"  class="size-btn" style="min-width:44px;padding:6px 10px;border:2px solid #e5e7eb;border-radius:8px;background:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;">L</button>
             <button onclick="pickSize('XL',this)" class="size-btn" style="min-width:44px;padding:6px 10px;border:2px solid #e5e7eb;border-radius:8px;background:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;">XL</button>
             <button onclick="pickSize('XXL',this)"class="size-btn" style="min-width:44px;padding:6px 10px;border:2px solid #e5e7eb;border-radius:8px;background:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;">XXL</button>
-        </div>
-        <!-- Size guide (hidden by default) -->
-        <div id="size-guide" class="hidden mt-3 bg-gray-50 rounded-xl p-3 text-xs text-gray-600 border border-gray-100">
-            <table class="w-full text-center">
-                <thead><tr class="font-bold text-gray-800"><th>Taille</th><th>Poitrine (cm)</th><th>Taille (cm)</th><th>Longueur (cm)</th></tr></thead>
-                <tbody>
-                    <tr><td>XS</td><td>80–84</td><td>64–68</td><td>150–158</td></tr>
-                    <tr class="bg-white"><td>S</td><td>84–88</td><td>68–72</td><td>158–162</td></tr>
-                    <tr><td>M</td><td>88–92</td><td>72–76</td><td>162–166</td></tr>
-                    <tr class="bg-white"><td>L</td><td>92–96</td><td>76–80</td><td>166–170</td></tr>
-                    <tr><td>XL</td><td>96–102</td><td>80–86</td><td>170–174</td></tr>
-                    <tr class="bg-white"><td>XXL</td><td>102–110</td><td>86–94</td><td>174–180</td></tr>
-                </tbody>
-            </table>
         </div>
     </div>
 
@@ -2032,10 +1949,6 @@ function pickSize(siz, btn) {
     });
 }
 
-function toggleSizeGuide() {
-    const g = document.getElementById('size-guide');
-    if (g) g.classList.toggle('hidden');
-}
 
 // ══════════════════════════════════════════════════════════
 // EMBROIDERY
@@ -2325,26 +2238,6 @@ function scrollToBundles() {
 }
 </script>
 
-<!-- ══ SIZE GUIDE MODAL ══ -->
-<div class="size-modal-overlay" id="sizeModal" onclick="if(event.target===this)closeSizeModal()">
-    <div class="size-modal-box">
-        <h3 style="font-size:16px;font-weight:900;color:#111827;margin-bottom:14px;text-align:center;">📏 Guide des Tailles</h3>
-        <table class="size-table">
-            <thead>
-                <tr><th>Taille</th><th>Tour poitrine</th><th>Tour taille</th><th>Longueur</th></tr>
-            </thead>
-            <tbody>
-                <tr><td><b>S</b></td><td>84–88 cm</td><td>66–70 cm</td><td>70 cm</td></tr>
-                <tr><td><b>M</b></td><td>88–92 cm</td><td>70–74 cm</td><td>72 cm</td></tr>
-                <tr><td><b>L</b></td><td>92–96 cm</td><td>74–78 cm</td><td>74 cm</td></tr>
-                <tr><td><b>XL</b></td><td>96–102 cm</td><td>78–84 cm</td><td>76 cm</td></tr>
-                <tr><td><b>2XL</b></td><td>102–108 cm</td><td>84–90 cm</td><td>78 cm</td></tr>
-            </tbody>
-        </table>
-        <div class="size-guide-tip">💡 En cas de doute entre deux tailles, choisissez la taille supérieure.</div>
-        <button onclick="closeSizeModal()" style="width:100%;margin-top:14px;background:#0d9488;color:#fff;font-weight:800;font-size:14px;padding:13px;border:none;border-radius:12px;cursor:pointer;">Fermer</button>
-    </div>
-</div>
 
 </body>
 </html>
